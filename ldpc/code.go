@@ -130,7 +130,7 @@ func (c *Code) DecodeWithStatus(encoded []int) ([]int, bool) {
 	word := append([]int(nil), encoded...)
 	var converged bool
 
-	for iteration := range c.n {
+	for i := range c.n + 1 {
 		s := c.syndrome(word)
 		converged = true
 		for _, bit := range s {
@@ -140,7 +140,7 @@ func (c *Code) DecodeWithStatus(encoded []int) ([]int, bool) {
 			}
 		}
 
-		if converged || iteration == c.n {
+		if converged || i == c.n {
 			break
 		}
 
