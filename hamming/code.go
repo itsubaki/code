@@ -1,5 +1,7 @@
 package hamming
 
+const d = 3
+
 type Code struct {
 	n int
 	k int
@@ -26,7 +28,7 @@ func (c *Code) K() int {
 }
 
 func (c *Code) D() int {
-	return 3
+	return d
 }
 
 func (c *Code) G() [][]int {
