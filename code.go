@@ -15,6 +15,7 @@ var (
 type Code interface {
 	N() int
 	K() int
+	// D returns the minimum distance, or -1 if it is unknown.
 	D() int
 	Encode([]int) []int
 	Decode([]int) []int
