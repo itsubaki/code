@@ -70,8 +70,10 @@ func (c *Code) Encode(data []complex128) []complex128 {
 	return state
 }
 
-func (c *Code) Decode(state []complex128) []complex128 {
-	state = c.Correct(state)
+func (c *Code) Decode(encoded []complex128) []complex128 {
+	syndrome, measured := c.Measure(encoded)
+	state := pauli(measured, correction(syndrome[:3]), correction(syndrome[3:]))
+
 	scale := complex(1/math.Sqrt(float64(words)), 0)
 	data := make([]complex128, 1<<k)
 	for word := range words {
@@ -81,11 +83,6 @@ func (c *Code) Decode(state []complex128) []complex128 {
 	}
 
 	return data
-}
-
-func (c *Code) Correct(state []complex128) []complex128 {
-	syndrome, measured := c.Measure(state)
-	return pauli(measured, correction(syndrome[:3]), correction(syndrome[3:]))
 }
 
 func (c *Code) Measure(state []complex128) ([]int, []complex128) {
