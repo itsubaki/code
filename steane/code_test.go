@@ -2,7 +2,6 @@ package steane_test
 
 import (
 	"fmt"
-	"math/cmplx"
 
 	"github.com/itsubaki/code/steane"
 )
@@ -19,9 +18,9 @@ func Example() {
 
 	decoded := c.Decode(received)
 	fmt.Println(c.N(), c.K(), c.D())
-	fmt.Printf("%.3f %.3f\n", cmplx.Abs(decoded[0]), cmplx.Abs(decoded[1]))
+	fmt.Println(decoded)
 
 	// Output:
 	// 7 1 3
-	// 1.000 0.000
+	// [(1+0i) (0+0i)]
 }

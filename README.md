@@ -32,7 +32,9 @@ func main() {
 	}
 
 	decoded := c.Decode(received)
-	fmt.Printf("%.1f %.1f\n", cmplx.Abs(decoded[0]), cmplx.Abs(decoded[1]))
-	// 0.6 0.8; the relative phase is also preserved.
+	fmt.Println(decoded)
+
+	// Output:
+	// [(0.6+0i) (0+0.8i)
 }
 ```
