@@ -113,23 +113,25 @@ func (c *Code) syndrome(word uint32) int {
 }
 
 func GH() (G, H [][]int) {
+	const parityBits = n - k
+
 	G = make([][]int, k)
 	for i := range G {
-		r := uint32(1) << (11 + i)
-		for j := 22; j >= 11; j-- {
+		r := uint32(1) << (parityBits + i)
+		for j := n - 1; j >= parityBits; j-- {
 			if r&(1<<j) != 0 {
-				r ^= 0xc75 << (j - 11)
+				r ^= 0xc75 << (j - parityBits)
 			}
 		}
 
 		G[i] = make([]int, n)
 		G[i][i] = 1
-		for j := range 11 {
+		for j := range parityBits {
 			G[i][k+j] = int(r >> j & 1)
 		}
 	}
 
-	H = make([][]int, n-k)
+	H = make([][]int, parityBits)
 	for i := range H {
 		H[i] = make([]int, n)
 		for j := range k {
