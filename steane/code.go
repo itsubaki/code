@@ -27,7 +27,7 @@ var checks = [3]int{
 
 // The rows of checks are independent. Including or excluding each row gives
 // 2^len(checks) distinct basis states in each logical basis superposition.
-const superpositionTerms = 1 << len(checks)
+const words = 1 << len(checks)
 
 type Code struct{}
 
@@ -59,9 +59,9 @@ func (c *Code) H() [][]int {
 }
 
 func (c *Code) Encode(data []complex128) []complex128 {
-	scale := complex(1/math.Sqrt(float64(superpositionTerms)), 0)
+	scale := complex(1/math.Sqrt(float64(words)), 0)
 	state := make([]complex128, 1<<n)
-	for word := range superpositionTerms {
+	for word := range words {
 		index := span(word)
 		state[index] = data[0] * scale
 		state[index^127] = data[1] * scale
@@ -72,9 +72,9 @@ func (c *Code) Encode(data []complex128) []complex128 {
 
 func (c *Code) Decode(state []complex128) []complex128 {
 	state = c.Correct(state)
-	scale := complex(1/math.Sqrt(float64(superpositionTerms)), 0)
+	scale := complex(1/math.Sqrt(float64(words)), 0)
 	data := make([]complex128, 1<<k)
-	for word := range superpositionTerms {
+	for word := range words {
 		index := span(word)
 		data[0] += state[index] * scale
 		data[1] += state[index^127] * scale
