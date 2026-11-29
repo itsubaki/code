@@ -8,27 +8,6 @@ import (
 )
 
 func Example() {
-	H := [][]int{
-		{0, 0, 0, 1, 1, 1, 1},
-		{0, 1, 1, 0, 0, 1, 1},
-		{1, 0, 1, 0, 1, 0, 1},
-	}
-
-	G := [][]int{
-		{1, 0, 0, 0, 0, 1, 1},
-		{0, 1, 0, 0, 1, 0, 1},
-		{0, 0, 1, 0, 1, 1, 0},
-		{0, 0, 0, 1, 1, 1, 1},
-	}
-
-	GHT := matrix.MatMul(G, matrix.Transpose(H))
-	fmt.Println(matrix.IsZero(GHT))
-
-	// Output:
-	// true
-}
-
-func ExampleNew() {
 	code := hamming.New(7, 4)
 	G, H := code.G(), code.H()
 
