@@ -3,13 +3,16 @@ package code
 import (
 	"github.com/itsubaki/code/golay"
 	"github.com/itsubaki/code/hamming"
+	"github.com/itsubaki/code/ldpc"
 )
 
 var (
 	_ Code       = (*hamming.Code)(nil)
-	_ LinearCode = (*hamming.Code)(nil)
 	_ Code       = (*golay.Code)(nil)
+	_ Code       = (*ldpc.Code)(nil)
+	_ LinearCode = (*hamming.Code)(nil)
 	_ LinearCode = (*golay.Code)(nil)
+	_ LinearCode = (*ldpc.Code)(nil)
 )
 
 type Code interface {
