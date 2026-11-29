@@ -15,7 +15,11 @@ import (
 
 func main() {
 	c := golay.New()
-	data := []int{1, 0, 1, 1, 0, 0, 1, 0, 1, 0, 0, 1}
+	data := []int{
+		1, 0, 1, 1,
+		0, 0, 1, 0,
+		1, 0, 0, 1,
+	}
 
 	encoded := c.Encode(data)
 	encoded[0] ^= 1
