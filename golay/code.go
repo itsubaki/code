@@ -21,16 +21,13 @@ func New() *Code {
 		errors: make([]uint32, 1<<(n-k)),
 	}
 
-	add := func(e uint32) {
-		c.errors[c.syndrome(e)] = e
-	}
-
+	// Precompute all error patterns of weight 1, 2, and 3
 	for i := range n {
-		add(1 << i)
+		c.add(1 << i)
 		for j := i + 1; j < n; j++ {
-			add(1<<i | 1<<j)
+			c.add(1<<i | 1<<j)
 			for k := j + 1; k < n; k++ {
-				add(1<<i | 1<<j | 1<<k)
+				c.add(1<<i | 1<<j | 1<<k)
 			}
 		}
 	}
@@ -99,6 +96,10 @@ func (c *Code) Decode(encoded []int) []int {
 	return data
 }
 
+func (c *Code) add(e uint32) {
+	c.errors[c.syndrome(e)] = e
+}
+
 func (c *Code) syndrome(word uint32) int {
 	var s int
 	for i, row := range c.h {
@@ -106,6 +107,7 @@ func (c *Code) syndrome(word uint32) int {
 		for j, value := range row {
 			bit ^= (word >> j & 1) & uint32(value)
 		}
+
 		s |= int(bit) << i
 	}
 

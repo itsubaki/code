@@ -46,6 +46,7 @@ func (c *Code) Syndrome(encoded []int) []int {
 			s[i] ^= encoded[j] & c.h[i][j]
 		}
 	}
+
 	return s
 }
 
