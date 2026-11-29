@@ -24,12 +24,9 @@ func main() {
 	encoded := c.Encode([]int{1, 0, 1})
 	encoded[0] ^= 1
 	data, ok := c.DecodeWithStatus(encoded)
-
-	fmt.Println(c.N(), c.K(), c.D())
 	fmt.Println(data, ok)
 
 	// Output:
-	// 6 3 -1
 	// [1 0 1] true
 }
 ```
